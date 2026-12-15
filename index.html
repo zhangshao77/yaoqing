@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>正在跳转...</title>
+    <style>
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100vh; margin: 0; background: #f5f5f7; color: #333; }
+        .btn { display: block; width: 220px; padding: 14px; margin: 10px; text-align: center; background: #007aff; color: #fff; text-decoration: none; border-radius: 10px; font-size: 16px; }
+        .btn.android { background: #34c759; }
+        p { font-size: 14px; color: #666; margin-bottom: 20px; }
+    </style>
+</head>
+<body>
+    <p id="status">正在识别设备并自动跳转，如未跳转请手动点击：</p>
+    <a class="btn" href="https://vpn07.com/index.html#/register?code=2DOsemmU">iOS / 苹果设备入口</a>
+    <a class="btn android" href="https://2.clash2.com/07anzhuo.apk">安卓 / 鸿蒙 APK 下载</a>
+
+    <script>
+        (function() {
+            var ua = navigator.userAgent || navigator.vendor || window.opera;
+            var iosUrl = "https://vpn07.com/index.html#/register?code=2DOsemmU";
+            var androidUrl = "https://2.clash2.com/07anzhuo.apk";
+
+            // 识别 iOS (iPhone, iPad, iPod)
+            if (/iPad|iPhone|iPod/.test(ua) && !window.MSStream) {
+                window.location.replace(iosUrl);
+            } 
+            // 识别 安卓 或 鸿蒙 (Android, HarmonyOS)
+            else if (/android|harmonyos/i.test(ua)) {
+                window.location.replace(androidUrl);
+            }
+            // 电脑端访问则停留在当前页面供手动选择
+        })();
+    </script>
+</body>
+</html>
